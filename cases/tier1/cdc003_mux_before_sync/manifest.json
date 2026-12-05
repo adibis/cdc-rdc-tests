@@ -1,0 +1,25 @@
+{
+ "id": "cdc003_mux_before_sync",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc003_mux_before_sync",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-003",
+   "line": 18,
+   "severity": "error"
+  },
+  {
+   "rule": "CDC-003",
+   "line": 18,
+   "severity": "error"
+  },
+  {
+   "rule": "CDC-003",
+   "line": 18,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of cdc001_synced_clean with a clk_a mux of two source flops on a flopped select ahead of the 2FF chain: the mux can glitch across clk_a cycles, so CDC-003 fires once per source path (a0, a1, sel_q), all at the head stage s1 on line 18."
+}

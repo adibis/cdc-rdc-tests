@@ -1,0 +1,20 @@
+{
+ "id": "cdc003_gate_before_bufchain",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc003_gate_before_bufchain",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-003",
+   "line": 24,
+   "severity": "error"
+  },
+  {
+   "rule": "CDC-003",
+   "line": 24,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_bufchain with an OR of two src_clk flops ahead of the buffered chain: CDC-003 fires once per source path (src_q, alt_q) at the head stage sync_1 on line 24."
+}
