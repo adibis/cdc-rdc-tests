@@ -1,0 +1,20 @@
+{
+ "id": "cdc005_reconverge_bufchains",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc005_reconverge_bufchains",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-005",
+   "line": 14,
+   "severity": "warning"
+  },
+  {
+   "rule": "CDC-024",
+   "line": 14,
+   "severity": "warning"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_bufchain with src_q feeding two buffered chains that a dst_clk mux recombines: the mux can see a pair src_q never held, so CDC-005 reports the reconvergence and CDC-024 the fanout, both at src_q on line 14."
+}

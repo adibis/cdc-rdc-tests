@@ -1,0 +1,15 @@
+{
+ "id": "cdc024_fanout_srst_chains",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc024_fanout_srst_chains",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-024",
+   "line": 15,
+   "severity": "warning"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_srst_2ff with src_q also feeding a second cb chain under the same synchronous reset: the chains resolve on their own edges and their outputs stay apart, so CDC-024 flags the fanout at src_q on line 15 and nothing recombines for CDC-005."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "cdc024_fanout_two_domains",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc024_fanout_two_domains",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-024",
+   "line": 14,
+   "severity": "warning"
+  }
+ ],
+ "notes": "Mutant of cdc001_synced_clean with the source also feeding a 2FF chain in a third clock, clk_c: one source bit reaches two synchronizer chains, so CDC-024 flags the fanout at a on line 14; the outputs sit in different domains and never recombine."
+}
