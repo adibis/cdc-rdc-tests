@@ -1,0 +1,15 @@
+{
+ "id": "cdc001_srst_one_stage",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc001_srst_one_stage",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 14,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_srst_2ff with the second stage removed: the lone capture flop keeps its cb-domain synchronous reset and is the whole chain, so CDC-001 fires at s1_q on line 14."
+}

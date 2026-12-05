@@ -1,0 +1,15 @@
+{
+ "id": "cdc001_bufchain_one_stage",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc001_bufchain_one_stage",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 18,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_bufchain with the second stage removed: the buffered first stage drives the output, the buffer adds no depth, so chain depth is 1 and CDC-001 fires at sync_1 on line 18."
+}
