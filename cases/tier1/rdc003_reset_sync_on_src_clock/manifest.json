@@ -1,0 +1,20 @@
+{
+ "id": "rdc003_reset_sync_on_src_clock",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "rdc003_reset_sync_on_src_clock",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 33,
+   "severity": "error"
+  },
+  {
+   "rule": "RDC-003",
+   "line": 33,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_rdc003_good_sync_reset_synced with the reset synchronizer clocked by src_clk, the source clock: it synchronizes nothing, so q_dst takes its sync reset straight from a src_clk register. RDC-003 reports the foreign reset source and CDC-001 the unsynchronized crossing, both at q_dst on line 33."
+}
