@@ -1,0 +1,15 @@
+{
+ "id": "cdc001_stage_on_src_clock",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc001_stage_on_src_clock",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 13,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of cdc001_synced_clean with the first stage clocked by clk_a, the source clock: a to s1 becomes a same-domain hop and s1 crosses into clk_b with q as its only stage, so CDC-001 fires at q on line 13."
+}

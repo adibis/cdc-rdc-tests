@@ -1,0 +1,15 @@
+{
+ "id": "cdc001_bufchain_stage_on_src_clock",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc001_bufchain_stage_on_src_clock",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 27,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_cdc001_good_bufchain with sync_1 clocked by src_clk, the source clock: the crossing moves to sync_1 to sync_2, the buffer adds no depth, so CDC-001 fires at sync_2 on line 27."
+}
