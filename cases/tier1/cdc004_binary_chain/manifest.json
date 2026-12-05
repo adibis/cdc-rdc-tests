@@ -1,0 +1,15 @@
+{
+ "id": "cdc004_binary_chain",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc004_binary_chain",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-004",
+   "line": 16,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of cdc004_gray_chain_silent with the binary counter crossing unencoded: 01 to 10 moves both lanes at once, and a 2-deep multi-bit chain cannot reconcile lanes that settle on different cycles, so CDC-004 fires once at the chain head s1 on line 16."
+}

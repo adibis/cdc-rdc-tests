@@ -1,0 +1,15 @@
+{
+ "id": "cdc004_stepper_no_promise",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc004_stepper_no_promise",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-004",
+   "line": 21,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_cdc004_good_marked_gray with its cdc_gray mark removed: src_q still flips one bit per clock, but no structural check sees that and a single-stage bus clears CDC-004 only on a structural proof or a promise, so CDC-004 fires once at dst_q on line 21."
+}
