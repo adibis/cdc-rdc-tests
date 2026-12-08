@@ -1,0 +1,15 @@
+{
+ "id": "cdc001_reset_sync_fanout",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc001_reset_sync_fanout",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-001",
+   "line": 25,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_rdc003_good_sync_reset_synced with the reset synchronizer cut to one flop that resets two flops. Each consumer resolves a metastable head on its own, so they can disagree in the same cycle: no second stage, CDC-001 at the head src_rst_meta on line 25. The reset source is a local flop, so RDC-003 stays silent."
+}

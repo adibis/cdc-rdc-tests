@@ -1,0 +1,15 @@
+{
+ "id": "cdc014_reset_sync_one_consumer",
+ "tier": 1,
+ "design": "design.sv",
+ "top": "cdc014_reset_sync_one_consumer",
+ "sdc": "design.sdc",
+ "expect": [
+  {
+   "rule": "CDC-014",
+   "line": 22,
+   "severity": "error"
+  }
+ ],
+ "notes": "Mutant of fx_rdc003_good_sync_reset_synced with the reset synchronizer cut to one flop. Its only load is q_dst's reset mux, which feeds only q_dst, so q_dst is a second stage behind a gate: CDC-014 at the head src_rst_meta on line 22. The reset source is now a local flop, so RDC-003 stays silent."
+}
