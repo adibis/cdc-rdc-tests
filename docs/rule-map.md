@@ -34,7 +34,10 @@ chain, or assert
 source held constant, (* cdc_handshake *) on a capture register.
 Typed input ports fire as sources, and crossings leaving through
 an output port fire on the boundary; untyped inputs defer to
-CDC-011, which owns the missing-typing verdict.
+CDC-011, which owns the missing-typing verdict. A head that fans
+out to more than one load has no second stage, even when one load
+is a flop: each load resolves a metastable head on its own, so
+they can disagree in the same cycle.
 
 ## CDC-002 (warning) — Insufficient synchronizer depth
 
@@ -133,7 +136,9 @@ frequency cannot ground a fast-to-slow claim.
 A gate sits between two stages of a synchronizer: its delay
 eats into the resolution time the chain was meant to provide,
 and it can pass a metastable or glitching value on to the
-next stage. Move the gate past the chain's final stage.
+next stage. Move the gate past the chain's final stage. The
+head's only load is the gate and the gate's only load is the
+next flop; a head that also feeds anything else is CDC-001.
 
 ## CDC-015 (error) — Synchronizer chain released by a foreign-domain reset
 
