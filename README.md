@@ -18,9 +18,12 @@ and the clock, reset, startup and traffic assumptions every verdict holds
 under.
 
 **Status, 0.1.** One reference checker passes every case. That shows the
-oracles are consistent with one implementation, not that they are neutral, and
-no independent checker has been scored yet. Reproducible results from other
-checkers, disagreements included, are the most useful contribution: a
+oracles are consistent with one implementation, not that they are neutral.
+Seven independent open-source checkers are scored below, each through a
+published runner; their disagreements with the oracles, including one formal
+counterexample to a case the suite calls safe, are listed in
+[runners/README.md](runners/README.md#disagreements-worth-a-second-look).
+More results, disagreements included, are the most useful contribution: a
 disagreement is evidence about the oracle or about the checker, and either is
 worth having.
 
@@ -98,6 +101,19 @@ contribution.
 | checker | version | strict | `--ignore-notes` |
 |---|---|---|---|
 | icarium | v0.2.0 (`2ccb5de`) | 228 / 228 | 228 / 228 |
+| rtl-buddy-cdc | 0.7.3 | 142 / 228 | 163 / 228 |
+| Open Formal CDC | `55b4ad9` | 90 / 228 | 98 / 228 |
+| clockcross | 0.1.0 | 89 / 228 | 98 / 228 |
+| MetaGuard | 0.2.0 | 83 / 228 | 90 / 228 |
+| OpenCDC | v1.0.0 | 53 / 228 | 60 / 228 |
+| cdc-auto-tool | 5.0.3 | 42 / 228 | 48 / 228 |
+| OpenCDC prototype | `6666dac` | 24 / 228 | 30 / 228 |
+
+The independent checkers were scored at suite commit `81df05c` with the
+runners in [`runners/`](runners/), whose README gives each one's rule mapping,
+scope and command; per-case results are in [`results/`](results/). Most cases
+they do not pass are unsupported rather than failed: each maps between 1 and
+30 of the suite's 36 rules.
 
 CI runs icarium as a reference checker at the commit in
 `.github/icarium-commit`. Its verdicts are not the ground truth; the

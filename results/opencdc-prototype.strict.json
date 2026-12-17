@@ -1,0 +1,3233 @@
+{
+ "checker": "OpenCDC prototype",
+ "version": "OpenCDC prototype 6666dac 2026-03-19",
+ "command": "python",
+ "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "cases_scored": 228,
+ "mode": "strict",
+ "cases_dir": "cases",
+ "scope": {
+  "rules": [
+   "CDC-001"
+  ],
+  "attributes": [],
+  "params": []
+ },
+ "counts": {
+  "pass": 24,
+  "fail": 3,
+  "unsupported": 168,
+  "error": 33
+ },
+ "cases": [
+  {
+   "id": "cdc001_async_data",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_boundary_fire",
+   "state": "fail",
+   "errors": [
+    "missing {'dst': 'q', 'rule': 'CDC-001', 'severity': 'error'}; got []"
+   ],
+   "expected": [
+    {
+     "dst": "q",
+     "rule": "CDC-001",
+     "severity": "error"
+    }
+   ],
+   "observed": [],
+   "missing": [
+    {
+     "dst": "q",
+     "rule": "CDC-001",
+     "severity": "error"
+    }
+   ],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc001_boundary_related_quiet",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc001_bufchain_one_stage",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_bufchain_stage_on_src_clock",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_reset_sync_fanout",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_srst_one_stage",
+   "state": "fail",
+   "errors": [
+    "missing {'rule': 'CDC-001', 'line': 14, 'severity': 'error'}; got []"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-001",
+     "line": 14,
+     "severity": "error"
+    }
+   ],
+   "observed": [],
+   "missing": [
+    {
+     "rule": "CDC-001",
+     "line": 14,
+     "severity": "error"
+    }
+   ],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc001_stage_on_src_clock",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_static_src_quiet",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_static']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "cdc001_sync_mark_quiet",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_sync']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "cdc001_synced_clean",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_two_stage_quiet",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc001_typed_port_fire",
+   "state": "fail",
+   "errors": [
+    "missing {'line': 10, 'rule': 'CDC-001', 'severity': 'error'}; got []"
+   ],
+   "expected": [
+    {
+     "line": 10,
+     "rule": "CDC-001",
+     "severity": "error"
+    }
+   ],
+   "observed": [],
+   "missing": [
+    {
+     "line": 10,
+     "rule": "CDC-001",
+     "severity": "error"
+    }
+   ],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc001_untyped_port_defers",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "line": 10,
+     "rule": "CDC-011",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc002_port_chain_short",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-002', 'CDC-006']",
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "CDC-002",
+     "severity": "warning"
+    },
+    {
+     "line": 12,
+     "rule": "CDC-006",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc002_three_stage_deep",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-002']",
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": [
+    {
+     "line": 15,
+     "rule": "CDC-002",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc003_gate_before_bufchain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-003",
+     "line": 24,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-003",
+     "line": 24,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc003_gate_before_srst_sync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-003",
+     "line": 17,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-003",
+     "line": 17,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc003_gate_before_sync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-003']"
+   ],
+   "expected": [
+    {
+     "line": 19,
+     "rule": "CDC-003",
+     "severity": "error"
+    },
+    {
+     "line": 19,
+     "rule": "CDC-003",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc003_mux_before_sync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-003",
+     "line": 18,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-003",
+     "line": 18,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-003",
+     "line": 18,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc003_reset_mux_ok",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc004_bare_bus",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-004",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc004_binary_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-004",
+     "line": 16,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc004_gated_gray_bus_clean",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc004_gray_chain_silent",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc004_stepper_no_promise",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-004",
+     "line": 21,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc004_vouched_gray_silent",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_gray']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "cdc005_reconverge_bufchains",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-005', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-005",
+     "line": 14,
+     "severity": "warning"
+    },
+    {
+     "rule": "CDC-024",
+     "line": 14,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc005_reconverge_or_port",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-005', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 15,
+     "rule": "CDC-005",
+     "severity": "warning"
+    },
+    {
+     "line": 15,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc005_reconvergent_pair",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-005', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 17,
+     "rule": "CDC-005",
+     "severity": "warning"
+    },
+    {
+     "line": 17,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc005_triple_chain_xor",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-005', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 19,
+     "rule": "CDC-005",
+     "severity": "warning"
+    },
+    {
+     "line": 19,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc006_comb_source",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-006']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-006",
+     "line": 14,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc008_buffered_sampled",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-008']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-008",
+     "line": 14,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc008_dangling_silent",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc008_divided_sampled",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-008']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-008",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc008_gated_silent",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc009_pulse_fast_slow",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-009']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-009",
+     "line": 16,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc009_swapped_legs",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-009']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-009",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc009_sync_clocks_fire",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-009']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-009",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_async_select",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "CDC-010",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_async_select_flop",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 17,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 19,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_async_select_port",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 15,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 17,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_leg_synced_select_runt",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 27,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_port_not_flop",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 16,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 18,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_shared_flop_runt",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 16,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_shared_select_runt",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc010_untyped_select_runt",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-025']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 12,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-025",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc011_async_reset_silent",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc011_sync_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 10,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc011_untyped_err",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc011_untyped_warn",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 8,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc012_gated_bus",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-012']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-012",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc013_fast_toggle_no_xor",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-013']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-013",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc013_toggle_stall_en",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-013']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "CDC-013",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc013_toggle_sync_ratio",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-013']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-013",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc014_converging_lanes",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004', 'CDC-014']"
+   ],
+   "expected": [
+    {
+     "line": 20,
+     "rule": "CDC-004",
+     "severity": "error"
+    },
+    {
+     "line": 20,
+     "rule": "CDC-014",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc014_gate_between_stages",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-014']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "CDC-014",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc014_reset_sync_one_consumer",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-014']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-014",
+     "line": 22,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc015_foreign_reset_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-015', 'RDC-001']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "CDC-015",
+     "severity": "error"
+    },
+    {
+     "line": 14,
+     "rule": "RDC-001",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc016_negedge_head",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-016']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-016",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc016_opposite_edge_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-016']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-016",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc016_port_driven",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-006', 'CDC-016']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-006",
+     "severity": "error"
+    },
+    {
+     "line": 11,
+     "rule": "CDC-016",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc017_latch_comb_source",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-017']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "CDC-017",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc017_latch_flop_enable",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-017']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "CDC-017",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc017_latch_in_path",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-017']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "CDC-017",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc018_deep_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-018']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-018",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc018_five_deep",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-018']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-018",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc018_marked_head_quiet",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_sync']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "cdc018_stacked_pair",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-018', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 19,
+     "rule": "CDC-018",
+     "severity": "warning"
+    },
+    {
+     "line": 14,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc018_three_deep_quiet",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "cdc019_gray_unmarked_fire",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-019']"
+   ],
+   "expected": [
+    {
+     "line": 17,
+     "rule": "CDC-019",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc019_mux_decode_apart",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-019']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-019",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc019_shared_decode_apart",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-019']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "CDC-019",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc020_asymmetric_tails",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-020']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "CDC-020",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc020_shift_register_fanout",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-020']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "CDC-020",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc020_sliced_bus_apart",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-020']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-020",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc021_undeclared_clock",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-021']"
+   ],
+   "expected": [
+    {
+     "line": 8,
+     "rule": "CDC-021",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc021_undeclared_dst_crossing",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-021']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "CDC-021",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc021_undeclared_with_declared",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-021']"
+   ],
+   "expected": [
+    {
+     "line": 17,
+     "rule": "CDC-021",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "cdc023_clock_combine",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-023', 'CDC-025']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-023",
+     "severity": "warning"
+    },
+    {
+     "line": 12,
+     "rule": "CDC-025",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc023_enable_gate_clean",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "cdc024_fanout_pair",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc024_fanout_srst_chains",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-024",
+     "line": 15,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc024_fanout_two_domains",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-024",
+     "line": 14,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc024_fanout_two_syncs",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "line": 11,
+     "rule": "CDC-024",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "cdc024_single_sync_clean",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "e2e_generated_clock",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "e2e_negedge_clock",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc001_bad_sync_missing",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc001_good_2ff",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc001_good_bufchain",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc001_good_marked_sync",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_sync']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc001_good_srst_2ff",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc002_bad_depth_short",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-002']",
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-002",
+     "line": 10,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc002_good_default_silent",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc002_good_depth_ok",
+   "state": "unsupported",
+   "errors": [
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc003_bad_comb_before_sync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-003",
+     "line": 12,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-003",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc003_good_direct_sync",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc003_good_reset_mux",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc004_bad_bare_bus",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-004",
+     "line": 10,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc004_bad_port_bus",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-004",
+     "line": 9,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc004_good_gray_fifo",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc004_good_marked_gray",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_gray']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc004_good_mux_gated",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-012']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-012",
+     "line": 11,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc005_bad_reconvergent",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-005', 'CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-005",
+     "line": 11,
+     "severity": "warning"
+    },
+    {
+     "rule": "CDC-024",
+     "line": 11,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc005_good_no_reconverge",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-024",
+     "line": 12,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc005_good_single_chain",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc006_bad_comb_source",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-006']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-006",
+     "line": 10,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc006_good_same_domain",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc008_bad_clock_as_data",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-008']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-008",
+     "line": 9,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc008_good_forwarded_clock",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc008_good_gated_clock",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc009_bad_fast_pulse",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-009']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-009",
+     "line": 11,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc009_good_level_signal",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc009_good_slow_ratio",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc010_bad_async_mux_select",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 12,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 14,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc010_bad_shared_clock_select",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 16,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 18,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc010_bad_shared_port_select",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-010",
+     "line": 13,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 15,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc010_good_glitch_free_mux",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-024",
+     "line": 24,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc010_good_static_select",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_static']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc011_bad_port_no_sync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 9,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc011_bad_port_srst",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 9,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc011_bad_port_two_domains",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-011",
+     "line": 11,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc011_good_typed_port",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc012_bad_one_sided",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-012']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-012",
+     "line": 15,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc012_good_handshake",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc012_good_ormux_union",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-026",
+     "line": 23,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc013_bad_toggle_bare",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-013']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-013",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc013_bad_xor_tail",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-013']"
+   ],
+   "expected": [
+    {
+     "line": 15,
+     "rule": "CDC-013",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc013_good_slow_toggle",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc013_good_toggle_ack",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc014_bad_gate_between",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-014']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-014",
+     "line": 26,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc014_good_clean_chain",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc014_good_tapped_gate",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc015_bad_foreign_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-015', 'RDC-001', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-015",
+     "line": 30,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-001",
+     "line": 36,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 18,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 24,
+     "severity": "warning"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 30,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 36,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc015_good_local_reset",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc016_bad_opposite_edge",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-016']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-016",
+     "line": 19,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc016_good_same_edge",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc017_bad_latch_stage",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-017']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-017",
+     "line": 16,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc017_good_same_domain_latch",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc018_bad_deep_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-018']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-018",
+     "line": 15,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc018_good_two_deep",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc019_bad_onehot_decode",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-019']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-019",
+     "line": 18,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc019_good_gray_marked",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_gray']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc020_bad_sliced_bus",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-020']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-020",
+     "line": 12,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc020_good_gray_marked",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_gray']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc021_bad_undeclared_toggle",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-021']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-021",
+     "line": 10,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc021_good_declared_toggle",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc022_bad_handshake_src",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-022']",
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-022",
+     "line": 39,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc022_bad_shallow_xpm",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-022']",
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-022",
+     "line": 34,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc022_good_default_depth",
+   "state": "unsupported",
+   "errors": [
+    "rests on settings it cannot take: ['sync_depth']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_cdc023_bad_clock_combine",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-023', 'CDC-025']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-023",
+     "line": 10,
+     "severity": "warning"
+    },
+    {
+     "rule": "CDC-025",
+     "line": 11,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc023_bad_generated_combine",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-023', 'CDC-025']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-023",
+     "line": 12,
+     "severity": "warning"
+    },
+    {
+     "rule": "CDC-025",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc023_good_gated_clock",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc024_bad_fanout",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-024']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-024",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc024_good_single",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc025_bad_macro_output",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-025']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-025",
+     "line": 17,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc025_good_typed_pair",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_cdc026_good_plain_crossing",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_cdc026_note_mux_union",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_static']",
+    "expects rules it leaves unmapped: ['CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-026",
+     "line": 25,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc026_note_nested_mux",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_static']",
+    "expects rules it leaves unmapped: ['CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-026",
+     "line": 31,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc026_note_or_mux",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-026",
+     "line": 25,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_cdc026_note_shared_select",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['cdc_static']",
+    "expects rules it leaves unmapped: ['CDC-006', 'CDC-026']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-006",
+     "line": 26,
+     "severity": "error"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 26,
+     "severity": "note"
+    },
+    {
+     "rule": "CDC-026",
+     "line": 31,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc001_bad_foreign_release",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-015', 'RDC-001', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-015",
+     "line": 29,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-001",
+     "line": 35,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 17,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 23,
+     "severity": "warning"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 29,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 35,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc001_good_local_tree",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_rdc002_bad_flop_mismatch",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-002', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-002",
+     "line": 16,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 11,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc002_bad_port_declared",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['reset_polarity']",
+    "expects rules it leaves unmapped: ['RDC-002']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-002",
+     "line": 10,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc002_good_polarity_match",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['reset_polarity']"
+   ],
+   "expected": []
+  },
+  {
+   "id": "fx_rdc002_good_resetless_producer",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_rdc003_bad_sync_reset_crossing",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-001",
+     "line": 27,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-003",
+     "line": 27,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc003_good_sync_reset_synced",
+   "state": "error",
+   "errors": [
+    "exit 1: rich.errors.NotRenderableError: unable to render int; a string or other renderable object is required"
+   ]
+  },
+  {
+   "id": "fx_rdc004_bad_comb_driven_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-004",
+     "line": 28,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc004_good_registered_reset",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_rdc005_bad_multi_source_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-005']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-005",
+     "line": 16,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc005_good_muxed_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 19,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc006_bad_muxed_reset_unsync",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-006']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-006",
+     "line": 16,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc006_good_muxed_reset_synced",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 17,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc007_bad_chain_deassert_polarity",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-007', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-007",
+     "line": 16,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 16,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc007_good_chain_deassert_polarity",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 12,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc008_bad_reset_port_missed_domain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-008', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-008",
+     "line": 28,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 19,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc008_good_reset_port_both_domains",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 18,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 26,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc009_bad_split_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-009']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-009",
+     "line": 17,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc009_good_ordered_release",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 13,
+     "severity": "warning"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 21,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc009_good_shared_reset",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "fx_rdc010_bad_chain_clock",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-001', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-001",
+     "line": 22,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 16,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 22,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc010_bad_internal_tap",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 14,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 20,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc010_bad_output_comb",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-004', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-004",
+     "line": 23,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 15,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 23,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc010_note_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 14,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc010_note_single_flop",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 10,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc010_warn_raw_root",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 15,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 27,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc011_bad_dual_use",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-011",
+     "line": 12,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "fx_rdc011_good_split",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "rdc001_async_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-001']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-001",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc001_foreign_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['CDC-015', 'RDC-001']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-015",
+     "line": 13,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-001",
+     "line": 13,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc002_port_mismatch",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['reset_polarity']",
+    "expects rules it leaves unmapped: ['RDC-002']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-002",
+     "line": 8,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc002_producer_mismatch",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-002']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-002",
+     "line": 13,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc003_foreign_mux",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-001",
+     "line": 13,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-003",
+     "line": 13,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc003_reset_sync_on_src_clock",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "rule": "CDC-001",
+     "line": 33,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-003",
+     "line": 33,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc003_srst_gated_enable",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "line": 17,
+     "rule": "CDC-001",
+     "severity": "error"
+    },
+    {
+     "line": 17,
+     "rule": "RDC-003",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc003_srst_if_direct",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-001",
+     "severity": "error"
+    },
+    {
+     "line": 16,
+     "rule": "RDC-003",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc003_srst_if_inverted",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-003']"
+   ],
+   "expected": [
+    {
+     "line": 16,
+     "rule": "CDC-001",
+     "severity": "error"
+    },
+    {
+     "line": 16,
+     "rule": "RDC-003",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc004_comb_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-004']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-004",
+     "line": 14,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc005_inverted_leg",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-005']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-005",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "rdc005_or_ports",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-005']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-005",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "rdc005_three_port_tree",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-005']"
+   ],
+   "expected": [
+    {
+     "line": 15,
+     "rule": "RDC-005",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "rdc005_two_port_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-005']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-005",
+     "line": 12,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "rdc006_muxed_reset",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-006']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-006",
+     "line": 13,
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "id": "rdc007_active_high_stuck",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-007', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 12,
+     "rule": "RDC-007",
+     "severity": "error"
+    },
+    {
+     "line": 12,
+     "rule": "RDC-010",
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc007_stuck_chain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-007', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-007",
+     "line": 12,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 12,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc007_stuck_feeds_consumer",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-007', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "RDC-007",
+     "severity": "error"
+    },
+    {
+     "line": 14,
+     "rule": "RDC-010",
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc007_three_stage_stuck",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-007', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "RDC-007",
+     "severity": "error"
+    },
+    {
+     "line": 14,
+     "rule": "RDC-010",
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc008_active_high_miss",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-008', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 20,
+     "rule": "RDC-008",
+     "severity": "error"
+    },
+    {
+     "line": 16,
+     "rule": "RDC-010",
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc008_missed_domain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-008', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-008",
+     "line": 20,
+     "severity": "error"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 16,
+     "severity": "note"
+    }
+   ]
+  },
+  {
+   "id": "rdc008_split_blocks_miss",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-008', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 17,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 23,
+     "rule": "RDC-008",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc008_three_domain_miss",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-008', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 20,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 26,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 30,
+     "rule": "RDC-008",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc009_inverted_data",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-009']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-009",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc009_ordered_release",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "rdc009_same_domain",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "rdc009_split_domain",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-009']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-009",
+     "line": 13,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc009_sync_tail_vs_port",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-009', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 18,
+     "rule": "RDC-009",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc009_two_chains_split_roots",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-009', 'RDC-010']"
+   ],
+   "expected": [
+    {
+     "line": 14,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 18,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 22,
+     "rule": "RDC-009",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc010_chain_tap",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-010",
+     "line": 13,
+     "severity": "note"
+    },
+    {
+     "rule": "RDC-010",
+     "line": 15,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc011_async_and_sync_outputs",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-011']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-011",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc011_chain_tail_dual",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-010', 'RDC-011']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-010",
+     "severity": "note"
+    },
+    {
+     "line": 15,
+     "rule": "RDC-011",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc011_dual_use",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-011']"
+   ],
+   "expected": [
+    {
+     "rule": "RDC-011",
+     "line": 11,
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc011_flop_root_dual",
+   "state": "unsupported",
+   "errors": [
+    "expects rules it leaves unmapped: ['RDC-011']"
+   ],
+   "expected": [
+    {
+     "line": 13,
+     "rule": "RDC-011",
+     "severity": "error"
+    }
+   ]
+  },
+  {
+   "id": "rdc011_split_nets",
+   "state": "pass",
+   "errors": [],
+   "expected": [],
+   "observed": [],
+   "missing": [],
+   "extra": [],
+   "unmapped": []
+  },
+  {
+   "id": "scan_design",
+   "state": "unsupported",
+   "errors": [
+    "rests on attributes it does not honor: ['scan_en']",
+    "expects rules it leaves unmapped: ['CDC-010', 'CDC-026', 'RDC-006']"
+   ],
+   "expected": [
+    {
+     "line": 21,
+     "rule": "CDC-010",
+     "severity": "error"
+    },
+    {
+     "line": 25,
+     "rule": "CDC-001",
+     "severity": "error"
+    },
+    {
+     "line": 25,
+     "rule": "CDC-026",
+     "severity": "note"
+    },
+    {
+     "line": 32,
+     "rule": "CDC-001",
+     "severity": "error"
+    },
+    {
+     "line": 32,
+     "rule": "RDC-006",
+     "severity": "warning"
+    },
+    {
+     "line": 38,
+     "rule": "CDC-001",
+     "severity": "error"
+    }
+   ]
+  }
+ ]
+}
