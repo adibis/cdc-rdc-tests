@@ -102,14 +102,14 @@ contribution.
 |---|---|---|---|
 | icarium | v0.2.0 (`2ccb5de`) | 228 / 228 | 228 / 228 |
 | rtl-buddy-cdc | 0.7.3 | 142 / 228 | 163 / 228 |
-| Open Formal CDC | `55b4ad9` | 90 / 228 | 98 / 228 |
+| Open Formal CDC | `55b4ad9` | 91 / 228 | 99 / 228 |
 | clockcross | 0.1.0 | 89 / 228 | 98 / 228 |
 | MetaGuard | 0.2.0 | 83 / 228 | 90 / 228 |
 | OpenCDC | v1.0.0 | 53 / 228 | 60 / 228 |
 | cdc-auto-tool | 5.0.3 | 42 / 228 | 48 / 228 |
 | OpenCDC prototype | `6666dac` | 24 / 228 | 30 / 228 |
 
-The independent checkers were scored at suite commit `81df05c` with the
+The independent checkers were scored at suite commit `25b6682` with the
 runners in [`runners/`](runners/), whose README gives each one's rule mapping,
 scope and command; per-case results are in [`results/`](results/). Most cases
 they do not pass are unsupported rather than failed: each maps between 1 and

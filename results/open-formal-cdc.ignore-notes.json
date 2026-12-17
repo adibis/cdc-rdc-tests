@@ -2,7 +2,7 @@
  "checker": "Open Formal CDC",
  "version": "open-formal-cdc 55b4ad9 2026-12-16",
  "command": "cases.jsonl",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "ignore-notes",
  "cases_dir": "cases",
@@ -21,8 +21,8 @@
   "params": []
  },
  "counts": {
-  "pass": 98,
-  "fail": 1,
+  "pass": 99,
+  "fail": 0,
   "unsupported": 129,
   "error": 0
  },
@@ -2169,30 +2169,12 @@
   },
   {
    "id": "fx_cdc012_good_handshake",
-   "state": "fail",
-   "errors": [
-    "extra findings [('CDC-012', 33, 'src_payload->dst_data', 'port', 'error')]"
-   ],
+   "state": "pass",
+   "errors": [],
    "expected": [],
-   "observed": [
-    {
-     "rule": "CDC-012",
-     "line": 33,
-     "name": "src_payload->dst_data",
-     "kind": "port",
-     "severity": "error"
-    }
-   ],
+   "observed": [],
    "missing": [],
-   "extra": [
-    {
-     "rule": "CDC-012",
-     "line": 33,
-     "name": "src_payload->dst_data",
-     "kind": "port",
-     "severity": "error"
-    }
-   ],
+   "extra": [],
    "unmapped": []
   },
   {

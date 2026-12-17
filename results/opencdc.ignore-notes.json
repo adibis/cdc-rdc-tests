@@ -2,7 +2,7 @@
  "checker": "OpenCDC",
  "version": "OpenCDC v1.0.0",
  "command": "opencdc",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "ignore-notes",
  "cases_dir": "cases",
@@ -2112,13 +2112,13 @@
    "id": "fx_cdc012_good_handshake",
    "state": "fail",
    "errors": [
-    "extra findings [('CDC-004', 41, 'good_handshake.dst_data', '', 'error')]"
+    "extra findings [('CDC-004', 43, 'good_handshake.dst_data', '', 'error')]"
    ],
    "expected": [],
    "observed": [
     {
      "rule": "CDC-004",
-     "line": 41,
+     "line": 43,
      "name": "good_handshake.dst_data",
      "kind": "",
      "severity": "error"
@@ -2128,7 +2128,7 @@
    "extra": [
     {
      "rule": "CDC-004",
-     "line": 41,
+     "line": 43,
      "name": "good_handshake.dst_data",
      "kind": "",
      "severity": "error"
@@ -2137,7 +2137,7 @@
    "unmapped": [
     {
      "tool_rule": "CDC001",
-     "line": 33,
+     "line": 37,
      "name": "good_handshake.dst_data",
      "severity": "error"
     }

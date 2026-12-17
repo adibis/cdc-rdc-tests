@@ -2,7 +2,7 @@
  "checker": "clockcross",
  "version": "clockcross 0.1.0",
  "command": "clockcross",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "strict",
  "cases_dir": "cases",
@@ -2344,13 +2344,13 @@
    "unmapped": [
     {
      "tool_rule": "CDC-QUALIFIED",
-     "line": 41,
+     "line": 43,
      "name": "dst_data",
      "severity": "note"
     },
     {
      "tool_rule": "RST-UNSYNC",
-     "line": 41,
+     "line": 43,
      "name": "dst_clk, src_clk",
      "severity": "note"
     }

@@ -2,7 +2,7 @@
  "checker": "MetaGuard",
  "version": "MetaGuard 0.2.0",
  "command": "metaguard",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "ignore-notes",
  "cases_dir": "cases",
@@ -2435,13 +2435,13 @@
    "unmapped": [
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 41,
+     "line": 43,
      "name": "dst_data",
      "severity": "warning"
     },
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 33,
+     "line": 37,
      "name": "src_payload",
      "severity": "warning"
     },
@@ -2459,25 +2459,25 @@
     },
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 41,
+     "line": 43,
      "name": "dst_ack",
      "severity": "warning"
     },
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 41,
+     "line": 43,
      "name": "load_sync0",
      "severity": "warning"
     },
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 41,
+     "line": 43,
      "name": "load_sync1",
      "severity": "warning"
     },
     {
      "tool_rule": "ASYNC_RESET_UNSYNC",
-     "line": 26,
+     "line": 30,
      "name": "src_load_q",
      "severity": "warning"
     }

@@ -13,13 +13,13 @@ which findings stay unmapped and why. Read it before reading a score.
 
 ## Results
 
-Scored at suite commit `81df05c` (228 cases). Per-case results are in
+Scored at suite commit `25b6682` (228 cases). Per-case results are in
 [`results/`](../results/), one file per checker and mode.
 
 | checker | version | rules mapped | strict | `--ignore-notes` |
 |---|---|---|---|---|
 | [rtl-buddy-cdc](https://pypi.org/project/rtl-buddy-cdc/) | 0.7.3 | 30 | 142 / 228 | 163 / 228 |
-| [Open Formal CDC](https://github.com/shchuchkin-pkims/open-formal-cdc) | `55b4ad9` | 8 | 90 / 228 | 98 / 228 |
+| [Open Formal CDC](https://github.com/shchuchkin-pkims/open-formal-cdc) | `55b4ad9` | 8 | 91 / 228 | 99 / 228 |
 | [clockcross](https://pypi.org/project/clockcross/) | 0.1.0 | 11 | 89 / 228 | 98 / 228 |
 | [MetaGuard](https://github.com/Haseeb-maverick/metaguard-cdc) | 0.2.0 (`9ce5b8f`) | 11 | 83 / 228 | 90 / 228 |
 | [OpenCDC](https://github.com/Ayoubbelguellaoui/CDC) | v1.0.0 (`2dd20e2`) | 5 | 53 / 228 | 60 / 228 |
@@ -32,26 +32,28 @@ attribute it does not read, or ask for a synchronizer depth it cannot
 be set to. The results files give the reason for each. Among the cases
 each checker does claim, the share it gets right is the fairer
 comparison: in `--ignore-notes` mode, rtl-buddy-cdc passes 163 of 192,
-Open Formal CDC 98 of 99, clockcross 98 of 112, MetaGuard 90 of 112,
+Open Formal CDC 99 of 99, clockcross 98 of 112, MetaGuard 90 of 112,
 OpenCDC 60 of 82, cdc-auto-tool 48 of 73. The OpenCDC prototype
 stops with an exception on every design where it finds a crossing, so
 35 of the 68 cases it claims end in error.
+
+## A defect a checker found
+
+Open Formal CDC proved a counterexample to data stability in
+`fx_cdc012_good_handshake`, which the suite called safe. A second
+`src_req` while the returning acknowledgement was still high re-raised
+the request without loading a payload; the acknowledgement cleared it
+again, and the short request it left was still in the destination
+synchronizer when the next request loaded a new payload. Under
+[unconstrained traffic](../docs/assumptions.md#traffic) the destination
+could capture a changing bus. Commit `25b6682` fixes the design, and the
+same checker proves all three of its crossings safe.
 
 ## Disagreements worth a second look
 
 A failure is evidence about the checker or about the case. These are
 the ones where the case deserves the scrutiny.
 
-- **`fx_cdc012_good_handshake`.** Open Formal CDC proves a
-  counterexample to data stability. A second `src_req` while the
-  returning acknowledgement is still high re-raises `src_load_q`
-  without loading a payload; the acknowledgement clears it again, and
-  the short request it leaves is still in the destination synchronizer
-  when the acknowledgement falls and the next request loads a new
-  payload. Under [unconstrained traffic](../docs/assumptions.md#traffic),
-  the destination captures a payload that is changing. The case states
-  no input protocol, so the oracle, which calls this design safe, is in
-  question.
 - **`fx_cdc012_good_ormux_union`.** Five checkers report a bare bus
   into the OR-muxed clock. The suite reports a crossing into a muxed
   receiver only as the CDC-026 leg-pair record, by its contract; the

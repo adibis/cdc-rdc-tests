@@ -2,7 +2,7 @@
  "checker": "OpenCDC prototype",
  "version": "OpenCDC prototype 6666dac 2026-03-19",
  "command": "python",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "strict",
  "cases_dir": "cases",

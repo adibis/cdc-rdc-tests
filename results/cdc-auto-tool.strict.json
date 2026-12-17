@@ -2,7 +2,7 @@
  "checker": "cdc-auto-tool",
  "version": "cdc-auto-tool 5.0.3",
  "command": "cdc-auto-tool",
- "suite_commit": "81df05c0d7fa82dbd0071a557fe5da4efae10d50",
+ "suite_commit": "25b6682018af09f184598f0155a4b4fbbec0fd40",
  "cases_scored": 228,
  "mode": "strict",
  "cases_dir": "cases",
@@ -1992,7 +1992,7 @@
    "id": "fx_cdc012_good_handshake",
    "state": "fail",
    "errors": [
-    "extra findings [('CDC-001', 15, 'dst_ack', '', 'error'), ('CDC-001', 41, 'src_load_q', '', 'error'), ('CDC-004', None, 'src_payload', '', 'error')]"
+    "extra findings [('CDC-001', 15, 'dst_ack', '', 'error'), ('CDC-001', 43, 'src_load_q', '', 'error'), ('CDC-004', None, 'src_payload', '', 'error')]"
    ],
    "expected": [],
    "observed": [
@@ -2005,7 +2005,7 @@
     },
     {
      "rule": "CDC-001",
-     "line": 41,
+     "line": 43,
      "name": "src_load_q",
      "kind": "",
      "severity": "error"
@@ -2029,7 +2029,7 @@
     },
     {
      "rule": "CDC-001",
-     "line": 41,
+     "line": 43,
      "name": "src_load_q",
      "kind": "",
      "severity": "error"
