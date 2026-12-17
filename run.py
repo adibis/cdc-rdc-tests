@@ -160,9 +160,23 @@ def run_case(icarium, manifest, ignore_notes):
             findings.append((g["rule"], src_line(dst.get("src")),
                              dst.get("name") or "", dst.get("kind") or "",
                              it.get("severity")))
-    errors = []
-    expected = [e for e in m["expect"]
-                if not (ignore_notes and e.get("severity", "error") == "note")]
+    expected = expected_findings(m, ignore_notes)
+    return verdict(m, expected, findings)
+
+
+def expected_findings(m, ignore_notes):
+    return [e for e in m["expect"]
+            if not (ignore_notes and e.get("severity", "error") == "note")]
+
+
+def match(expected, findings):
+    """Pair each expected finding with one observed finding.
+
+    A finding is a (rule, line, name, kind, severity) tuple. It pairs
+    with an expectation on the same rule at the same line, or, for a
+    port expectation, on a port whose name contains the expected one.
+    Returns the expectations left unpaired and the findings left over.
+    """
     missing = []
     unmatched = list(findings)
     for e in expected:
@@ -180,13 +194,21 @@ def run_case(icarium, manifest, ignore_notes):
             unmatched.remove(hit)
         else:
             missing.append(e)
-            errors.append(f"missing {e}; got {[(f[0], f[1], f[2]) for f in findings]}")
+    return missing, unmatched
+
+
+def as_dict(f):
+    return {"rule": f[0], "line": f[1], "name": f[2], "kind": f[3],
+            "severity": f[4]}
+
+
+def verdict(m, expected, findings):
+    """One case's result entry: pass, or fail with what went wrong."""
+    missing, unmatched = match(expected, findings)
+    errors = [f"missing {e}; got {[(f[0], f[1], f[2]) for f in findings]}"
+              for e in missing]
     if unmatched and not m.get("allow_extra", False):
         errors.append(f"extra findings {unmatched}")
-
-    def as_dict(f):
-        return {"rule": f[0], "line": f[1], "name": f[2], "kind": f[3],
-                "severity": f[4]}
     return {"id": m["id"], "state": "fail" if errors else "pass",
             "errors": errors, "expected": expected,
             "observed": [as_dict(f) for f in findings],
